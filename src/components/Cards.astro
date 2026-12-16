@@ -1,0 +1,51 @@
+---
+/* Certifications, contributions and extras: three kinds of glass card. */
+import Icon from "./Icon.astro";
+import Tags from "./Tags.astro";
+import Logo from "./Logo.astro";
+import { CERTIFICATIONS, CONTRIBUTIONS, EXTRAS, formatMonth, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang; kind: "certifications" | "contributions" | "extras" }
+const { lang, kind } = Astro.props;
+const t = useT(lang);
+---
+<ul class="tg-grid">
+  {kind === "certifications" && CERTIFICATIONS.map((c) => (
+    <li class="tg-cert tg-card" data-reveal>
+      <span class="tg-logo"><Logo file={c.logo} size={56} /></span>
+      <article>
+        <p class="tg-cert__period" style="margin:0"><time datetime={c.date}>{formatMonth(lang, c.date)}</time></p>
+        <h3 class="tg-cert__name">{t(c.name)}</h3>
+        <p class="tg-cert__issuer">{c.issuer}</p>
+      </article>
+      <Tags tags={c.tags} label={t("tags.topics")} />
+    </li>
+  ))}
+  {kind === "contributions" && CONTRIBUTIONS.map((c) => (
+    <li data-reveal>
+      <article class="tg-contrib tg-card">
+        <div class="tg-contrib__head">
+          <span class:list={["tg-logo", { "tg-logo--dark": c.darkLogo }]}><Logo file={c.logo} size={40} /></span>
+          <h3 class="tg-contrib__name">{c.name}</h3>
+        </div>
+        <p class="tg-contrib__desc">{t(c.description)}</p>
+        <a class="tg-commit" href={c.commit.url} target="_blank" rel="noopener" title={c.commit.message}>
+          <span class="tg-commit__hash"><span class="sr-only">{t("contribs.commit")} </span>{c.commit.hash}</span>
+          <span class="tg-commit__msg">{c.commit.message}</span>
+          <Icon name="arrow-right" />
+        </a>
+      </article>
+    </li>
+  ))}
+  {kind === "extras" && EXTRAS.map((x) => (
+    <li data-reveal>
+      <article class="tg-media tg-card">
+        <span class="tg-logo"><Logo file={x.logo} size={48} /></span>
+        <div>
+          <h3 class="tg-media__name">{x.name}</h3>
+          <p class="tg-media__desc">{t(x.description)}</p>
+        </div>
+      </article>
+    </li>
+  ))}
+</ul>

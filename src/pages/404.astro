@@ -1,0 +1,36 @@
+---
+/*
+ * Served by the host for any missing URL. One static page for both
+ * languages: English in the HTML, Italian swapped in for visitors who
+ * chose it or whose browser prefers it.
+ */
+import Base from "../layouts/Base.astro";
+import { useT } from "../i18n/content";
+
+const en = useT("en");
+const it = useT("it");
+const keys = ["notFound.title", "notFound.heading", "notFound.text", "notFound.home"] as const;
+const italian = Object.fromEntries(keys.map((k) => [k, it(k)]));
+---
+<Base lang="en" title={en("notFound.title")} noindex alternates={false}>
+  <main class="container not-found is-skills" id="main">
+    <svg class="tg-branch" viewBox="0 0 216 40" aria-hidden="true">
+      <path d="M2 34H214" /><path d="M48 34C80 34 64 8 96 8H136C168 8 152 34 184 34" />
+      <circle cx="48" cy="34" r="5" /><circle cx="96" cy="8" r="5" /><circle cx="136" cy="8" r="5" /><circle cx="184" cy="34" r="5" />
+    </svg>
+    <h1 data-k="notFound.heading">{en("notFound.heading")}</h1>
+    <p data-k="notFound.text">{en("notFound.text")}</p>
+    <p><a class="tg-btn tg-btn--primary" href="/" data-k="notFound.home">{en("notFound.home")}</a></p>
+  </main>
+  <script is:inline define:vars={{ italian }}>
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch {}
+    const browser = (navigator.languages?.[0] || navigator.language || "").toLowerCase().startsWith("it");
+    if (saved === "it" || (!saved && browser)) {
+      document.documentElement.lang = "it";
+      document.title = italian["notFound.title"];
+      for (const el of document.querySelectorAll("[data-k]")) el.textContent = italian[el.dataset.k];
+      document.querySelector('a[href="/"]').setAttribute("href", "/it/");
+    }
+  </script>
+</Base>

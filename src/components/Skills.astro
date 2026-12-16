@@ -1,0 +1,16 @@
+---
+import Tags from "./Tags.astro";
+import { SKILL_GROUPS, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<div class="skills-panel tg-panel" data-reveal>
+  {SKILL_GROUPS.map((g) => (
+    <div>
+      <h3>{t(g.title)}</h3>
+      <Tags tags={g.tags} label={t(g.title)} />
+    </div>
+  ))}
+</div>

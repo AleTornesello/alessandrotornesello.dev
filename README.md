@@ -1,105 +1,99 @@
 # alessandrotornesello.dev
 
-Personal website. Plain HTML5, CSS and JavaScript plus [Bulma](https://bulma.io): no build step, no frameworks.
+Personal website: a one-page CV in English and Italian. Built with
+[Astro](https://astro.build) as static HTML, styled with the **Tornesello
+Glass** design system (the [Solid Glass](https://github.com/deeplethe/solid-glass)
+material in plain CSS), animated with [anime.js](https://animejs.com).
 
 ## Run locally
 
-Serve the `public/` folder with any static file server (opening `index.html`
-straight from disk won't run the JavaScript, because browsers block ES
-modules on `file://`), for example:
-
 ```sh
-npx serve public
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/
 ```
+
+Deploy the `dist/` folder as the site root. The canonical URL, link-preview
+tags, JSON-LD and sitemap all use `https://alessandrotornesello.dev/`, and
+`404.html` uses root-relative paths.
 
 ## Structure
 
 ```
-public/                   # deploy this folder as the site root
-├── index.html
-├── 404.html              # served by the host for missing URLs (root-relative paths)
-├── robots.txt
-├── sitemap.xml           # update <lastmod> when the content changes
-├── manifest.webmanifest
-├── css/
-│   ├── main.css          # entry point: declares cascade layers and imports everything
-│   ├── tokens.css        # design tokens: light/dark surfaces, section accents
-│   ├── base.css          # element defaults, font face, focus, reduced motion
-│   ├── utilities.css     # small helper classes (.glass, .shadow, ...)
-│   ├── components/       # reusable pieces (section title, timeline, tags, window)
-│   ├── sections/         # one file per page section
-│   └── vendor/           # Bulma 1.0 (compiled, default settings)
-├── fonts/                # Bricolage Grotesque (headings), SIL OFL
-├── js/
-│   ├── main.js           # entry module: wires up the modules below
-│   ├── modules/          # i18n, typewriter, scrollspy, theme toggle
-│   └── i18n/             # translations: it.js (and en.js for JS-only strings)
-└── assets/
-    ├── icons.svg         # SVG icon sprite (Font Awesome Free, CC BY 4.0)
-    ├── og-image.jpg      # link preview image, 1200x630
-    ├── favicon/
-    └── images/
-tools/
-└── og-image.html         # template for og-image.jpg (not deployed)
+src/
+├── i18n/content.ts       # every word on the page, in both languages, and the CV data
+├── layouts/Base.astro    # <head>: meta, link previews, JSON-LD, the pre-paint script
+├── components/           # one component per design-system component or section
+├── pages/                # index (English), it/index (Italian), 404
+├── scripts/
+│   ├── site.ts           # theme toggle, language memory, scrollspy, mobile menu
+│   └── motion.ts         # all animation (anime.js)
+└── styles/
+    ├── tokens.css        # design tokens, generated from the design system: do not edit by hand
+    ├── components.css    # the design system's components (glass material, cards, timeline...)
+    └── site.css          # page layout and the motion start states
+public/                   # copied as is: fonts, images, favicon, robots, sitemap, manifest
+tools/og-image.html       # template for public/assets/og-image.jpg (not deployed)
 ```
 
-The canonical URL, link-preview tags, JSON-LD and sitemap all use
-`https://alessandrotornesello.dev/`, and `404.html` uses root-relative
-paths, so the site expects to be served from the root of that domain.
+## Editing content
 
-### Cascade layers
+All text lives in `src/i18n/content.ts`: the `en` and `it` dictionaries (same
+keys), and the CV lists below them (jobs, education, skills, certifications,
+contributions, extras). Names of companies, schools, products and
+technologies are written once and not translated. Dates are `YYYY-MM` and are
+formatted per language at build time ("Jun 2020", "Giu. 2020").
 
-`main.css` declares `@layer vendor, base, utilities, components, sections;`.
-Vendor CSS (Bulma) sits in the lowest layer, so custom rules always override
-it without `!important`. Put new rules in the layer that matches their role.
+When the content changes, update `<lastmod>` in `public/sitemap.xml`. If the
+current job changes, update `hero.status` in both languages too.
 
-### Theming
+## Languages
 
-The site follows the OS light/dark preference until the visitor picks a theme
-with the toggle in the navigation bar; the choice is saved in `localStorage`.
-Colors live in `tokens.css`; each section sets one `--accent` that its title
-underline, timeline and tags share. Use `--accent-ink` when the accent is used
-as text: it is adjusted per theme for contrast.
+Each language is its own static page: `/` (English) and `/it/` (Italian),
+linked with `hreflang`. The EN/IT switch in the navigation bar saves the
+choice in `localStorage`. Only the English home redirects: to `/it/` when the
+saved choice, or failing that the browser's language, is Italian. `404.html`
+is a single page that swaps in Italian the same way.
 
-### Languages
+## Design system
 
-The site is available in English and Italian. English is the source language
-and the fallback: it is written directly in the HTML, so crawlers, link
-previews and visitors without JavaScript get English.
+Colours, type, spacing, radii and components follow the Tornesello Glass
+design system. Its rules, in short:
 
-- **Detection:** an inline script in `<head>` picks the language before the
-  first paint: the visitor's saved choice, else the first supported language in
-  `navigator.languages`, else English. It sets `<html lang>`.
-- **Translation:** elements carry keys, `data-i18n="key"` for text (the element
-  must contain only text) and `data-i18n-<attribute>="key"` for attributes
-  (`aria-label`, `alt`, `content`, `data-words`). `js/modules/i18n.js` swaps in
-  the strings from `js/i18n/<lang>.js`; a missing key falls back to English.
-- **Dates:** `<time datetime="YYYY-MM">` elements are formatted per language
-  with `Intl.DateTimeFormat`, so they need no translation keys.
-- **Switching:** the IT/EN button in the navigation bar saves the choice in
-  `localStorage`, which then wins over the browser language.
+- Every surface is glass with its finish at the edge (rim of light, hairline,
+  shadow), never a gradient across the face. Depth is thickness:
+  `tg-panel` < `tg-card` < `tg-popover`.
+- The UI is neutral grey. Each section owns one hue (`.is-about`, `.is-work`,
+  `.is-edu`, `.is-skills`, `.is-certs`, `.is-contrib`, `.is-extra`) used only
+  for small marks: dots, lines, company names, commit hashes.
+- Dark is the default. The page follows the system theme until the visitor
+  picks one; the choice is saved in `localStorage`.
 
-To change a text, edit it in `index.html` (English) and in `js/i18n/it.js`
-(Italian). To add a language, add `js/i18n/<lang>.js` with the same keys,
-register it in `js/modules/i18n.js`, and add it to the `supported` list in the
-inline scripts of `index.html` and `404.html`.
+## Motion
 
-### Icons and images
+All animation is in `src/scripts/motion.ts`:
 
-Icons are symbols in `assets/icons.svg`, used like this:
+- Entrances play once, when a section scrolls into view, and always finish.
+- The only loop is the status dots beside "Currently …".
+- With `prefers-reduced-motion: reduce` nothing moves.
+- Start states (hidden, undrawn) live in `site.css` under `html.motion`. The
+  pre-paint script sets that class only when motion is allowed, and removes it
+  if the animation script has not started after 3 s. A visitor without
+  JavaScript sees the whole page.
 
-```html
-<svg class="svg-icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg>
-```
+anime.js is pinned to an exact version in `package.json`.
 
-To add one, copy its `<path>` from the Font Awesome Free SVGs into a new
-`<symbol>`.
+## Icons, images and fonts
 
-Raster images are sized at about 2x their displayed size. The photo ships as
-AVIF/WebP with a JPEG fallback in a `<picture>`. Give every `<img>` its
-`width`/`height`, plus `loading="lazy"` when it is below the hero.
+- Icons: Font Awesome Free symbols in `public/assets/icons.svg` (CC BY 4.0).
+  `<Icon name="github" />` inlines one so it takes the text colour.
+- Logos are shown at about 2x their displayed size. White logos made for dark
+  backgrounds get the dark well (`darkLogo: true` in `content.ts`).
+- Fonts: Bricolage Grotesque (display), Geist and Geist Mono, all SIL OFL;
+  licences in `public/fonts/`.
 
-### Browser support
+## Browser support
 
-The CSS uses native nesting, media query range syntax (`width < 1024px`) and
-`color-mix()`, all Baseline since 2023.
+The CSS uses `oklch()`, `color-mix()` and media-query range syntax, all
+Baseline since 2023.

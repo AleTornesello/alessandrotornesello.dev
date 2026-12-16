@@ -1,0 +1,15 @@
+---
+/*
+ * An icon from public/assets/icons.svg (Font Awesome Free, CC BY 4.0), inlined
+ * so it takes currentColor. Decorative unless given a label.
+ */
+import sprite from "../../public/assets/icons.svg?raw";
+
+interface Props { name: string; label?: string; class?: string }
+const { name, label, class: extra } = Astro.props;
+
+const match = sprite.match(new RegExp(`<symbol id="${name}" viewBox="([^"]+)">([\\s\\S]*?)</symbol>`));
+if (!match) throw new Error(`Unknown icon: ${name}`);
+const [, viewBox, body] = match;
+---
+<svg class:list={["tg-icon", extra]} viewBox={viewBox} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": "true" })} set:html={body} />

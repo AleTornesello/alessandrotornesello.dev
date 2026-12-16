@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import { KEY_SKILLS, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// "Frameworks: Vue 2+, Nuxt, Angular 8+" -> term and value
+const skills = KEY_SKILLS.map((k) => {
+  const s = t(k);
+  const i = s.indexOf(": ");
+  return { term: s.slice(0, i), value: s.slice(i + 2) };
+});
+---
+<article class="tg-window tg-panel about" data-reveal>
+  <div class="tg-window__bar" aria-hidden="true">
+    <span class="tg-window__lights"><i></i><i></i><i></i></span>
+    <span class="tg-window__url"><Icon name="house" /><span>alessandrotornesello.dev/<b>who-am-i</b></span></span>
+    <span style="width:46px"></span>
+  </div>
+  <div class="tg-window__body body-lg">
+    <p>{t("whoAmI.intro")}</p>
+    <h3>{t("whoAmI.keySkills")}</h3>
+    <dl class="tg-kv body">
+      {skills.map((s) => <Fragment><dt>{s.term}</dt><dd>{s.value}</dd></Fragment>)}
+    </dl>
+    <p>{t("whoAmI.outro")}</p>
+  </div>
+</article>

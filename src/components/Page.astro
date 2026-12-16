@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "./Nav.astro";
+import Hero from "./Hero.astro";
+import Section from "./Section.astro";
+import About from "./About.astro";
+import Timeline from "./Timeline.astro";
+import Skills from "./Skills.astro";
+import Cards from "./Cards.astro";
+import Footer from "./Footer.astro";
+import { EDUCATION, JOBS, SECTIONS, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const s = Object.fromEntries(SECTIONS.map((x) => [x.id, x]));
+const props = (id: string) => ({ id, hue: s[id].hue, title: t(s[id].title) });
+---
+<Base lang={lang} title={t("meta.title")} description={t("meta.description")}>
+  <a class="skip-link tg-btn tg-btn--primary" href="#main">{t("a11y.skipLink")}</a>
+  <Nav lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Section {...props("who-am-i")}><About lang={lang} /></Section>
+    <Section {...props("jobs")}><Timeline lang={lang} entries={JOBS} head /></Section>
+    <Section {...props("educations")}><Timeline lang={lang} entries={EDUCATION} /></Section>
+    <Section {...props("skills")}><Skills lang={lang} /></Section>
+    <Section {...props("certifications")}><Cards lang={lang} kind="certifications" /></Section>
+    <Section {...props("contribs")}><Cards lang={lang} kind="contributions" /></Section>
+    <Section {...props("extra")}><Cards lang={lang} kind="extras" /></Section>
+  </main>
+  <Footer lang={lang} />
+  <script>
+    import "../scripts/site";
+    import "../scripts/motion";
+  </script>
+</Base>

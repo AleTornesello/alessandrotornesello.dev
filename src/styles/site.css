@@ -1,0 +1,128 @@
+/*
+ * Page layout. tokens.css and components.css come from the Tornesello Glass
+ * design system unchanged; this file only places them on the page.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { overflow-x: clip; min-height: 100vh; }
+img, svg { max-width: 100%; }
+a { color: var(--link); }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; z-index: 100; top: var(--space-3); left: var(--space-3);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+
+.container { width: min(100% - 2 * var(--space-6), 1120px); margin-inline: auto; }
+
+/* ---- Navigation ---------------------------------------------------------- */
+
+.site-nav {
+  position: fixed; z-index: 50; top: var(--space-4); left: 0; right: 0;
+  display: grid; justify-items: center; padding-inline: var(--space-3);
+  pointer-events: none;
+}
+.site-nav > * { pointer-events: auto; }
+.tg-nav__menu { display: none; }
+.nav-sheet {
+  display: none;
+  width: min(100%, 360px);
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+}
+.nav-sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.nav-sheet a {
+  display: flex; align-items: center; gap: var(--space-3);
+  height: 44px; padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--foreground); text-decoration: none; font: 450 15px/1 var(--font-sans);
+}
+.nav-sheet a:hover { background: var(--hover); }
+.nav-sheet a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--section); }
+.nav-sheet a[aria-current="true"] {
+  background-color: var(--glass-state);
+  box-shadow: inset 0 1px 0 var(--glass-state-rim), 0 0 0 1px var(--glass-state-edge);
+}
+
+@media (width < 1024px) {
+  .tg-nav__list, .tg-nav .tg-nav__sep { display: none; }
+  .tg-nav__menu { display: inline-grid; }
+  .tg-nav__pill { display: none; }
+  .site-nav.is-open .nav-sheet { display: block; }
+}
+
+/* ---- Sections ------------------------------------------------------------ */
+
+main > section { padding-block: var(--space-16); }
+.section-body { margin-top: var(--space-12); }
+
+@media (width < 768px) {
+  main > section { padding-block: var(--space-12); }
+  .hero { min-height: auto; padding-top: 112px !important; }
+}
+
+.hero {
+  min-height: min(100svh, 920px);
+  display: grid;
+  align-items: center;
+  padding-top: 120px !important;
+}
+
+.about .tg-window__body > p:last-child { margin-bottom: 0; }
+.about .tg-kv { margin: 0 0 var(--space-5); }
+.about h3 { margin: 0 0 var(--space-3); font: 600 15px/24px var(--font-sans); }
+
+.skills-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+}
+.skills-panel h3 { margin: 0 0 var(--space-4); font: 600 17px/24px var(--font-sans); }
+
+/* ---- 404 ----------------------------------------------------------------- */
+
+.not-found { min-height: 100svh; display: grid; align-content: center; gap: var(--space-5); }
+.not-found h1 { margin: 0; font: 700 clamp(2.5rem, 1.6rem + 4vw, 4rem) / 1 var(--font-display); letter-spacing: -0.03em; }
+.not-found p { margin: 0; color: var(--muted-foreground); font-size: 17px; }
+
+/* ---- Motion: start states ------------------------------------------------ */
+/* Only under html.motion, which the script adds when motion is allowed, so a
+   page without JS (or with reduced motion) never hides anything. */
+
+html.motion [data-reveal],
+html.motion .tg-hero [data-in],
+html.motion .tg-hero__actions > *,
+html.motion .tg-chip,
+html.motion .tg-timeline__item > article,
+html.motion .tg-timeline__period,
+html.motion .tg-timeline .tg-tag { opacity: 0; }
+html.motion .tg-timeline__spine { transform: scaleY(0); }
+html.motion .tg-timeline__node { transform: scale(0); }
+html.motion .tg-branch circle { transform: scale(0); }
+html.motion .tg-hero__name,
+html.motion .tg-section-head__title { visibility: hidden; }
+html.motion .tg-branch { visibility: hidden; }
+
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-16); }
+@media (width < 1024px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__grid .tg-graph { display: none; }
+}
+html.motion .tg-graph li { opacity: 0; }
+html.motion .tg-graph__commit { transform: scale(0); }
+html.motion .tg-graph__lines { visibility: hidden; }

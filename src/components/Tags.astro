@@ -1,0 +1,9 @@
+---
+interface Props { tags?: string[]; label: string }
+const { tags = [], label } = Astro.props;
+---
+{tags.length > 0 && (
+  <ul class="tg-tags" aria-label={label}>
+    {tags.map((tag) => <li class="tg-tag tg-control">{tag}</li>)}
+  </ul>
+)}

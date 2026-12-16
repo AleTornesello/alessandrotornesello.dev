@@ -1,0 +1,529 @@
+/*
+ * Tornesello Glass — components.
+ *
+ * Solid Glass's material (deeplethe/solid-glass, MIT) in plain CSS, keyed to
+ * tokens.css. No Tailwind or React needed: a class gives an element the
+ * material. Four rules keep it one material:
+ *   1. The finish is at the edge  (rim + hairline + shadow, never a gradient)
+ *   2. Heavy, not airy            (neutral grey; blur without saturation in dark)
+ *   3. Depth is thickness         (panel < card < popover)
+ *   4. One state                  (hovered, chosen, held: the same small pane)
+ * Colour is for meaning: each section owns one hue (--section) for its marks.
+ */
+
+/* ---- Base ------------------------------------------------------------- */
+
+:root {
+  --glass-blur: blur(26px);
+  --glass-blur-control: blur(14px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --section: var(--section-pink);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --glass-blur: blur(26px) saturate(180%);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(62rem 42rem at 12% -6rem, var(--light-1), transparent 62%),
+    radial-gradient(52rem 38rem at 92% 4rem, var(--light-2), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tg-muted { color: var(--muted-foreground); }
+.tg-ink { color: var(--section); }
+.tg-icon { width: 1em; height: 1em; display: inline-block; fill: currentColor; flex: none; }
+
+/* Sections: one hue each. */
+.is-about   { --section: var(--section-orange); }
+.is-work    { --section: var(--section-yellow); }
+.is-edu     { --section: var(--section-blue); }
+.is-skills  { --section: var(--section-pink); }
+.is-certs   { --section: var(--section-green); }
+.is-contrib { --section: var(--section-purple); }
+.is-extra   { --section: var(--section-cyan); }
+
+/* ---- The material ----------------------------------------------------- */
+
+.tg-panel,
+.tg-card,
+.tg-popover {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 0;
+}
+.tg-panel   { background-color: var(--panel);   box-shadow: var(--shadow-pane); }
+.tg-card    { background-color: var(--card);    box-shadow: var(--shadow-pane); border-radius: var(--radius-lg); }
+.tg-popover { background-color: var(--popover); box-shadow: var(--shadow-popover); border-radius: var(--radius-lg); }
+
+/* Small clear glass: tags, chips, icon buttons, glass buttons. */
+.tg-control {
+  -webkit-backdrop-filter: var(--glass-blur-control);
+  backdrop-filter: var(--glass-blur-control);
+  background-color: var(--glass-control);
+  box-shadow: var(--shadow-control);
+}
+
+/* The one state. */
+.tg-chosen,
+[aria-current="true"].tg-nav__item,
+[aria-pressed="true"].tg-seg__item {
+  background-color: var(--glass-state);
+  box-shadow: inset 0 1px 0 var(--glass-state-rim), 0 0 0 1px var(--glass-state-edge);
+}
+
+/* Without transparency: panes turn opaque, the edge stays. */
+@media (prefers-reduced-transparency: reduce) {
+  .tg-panel, .tg-card, .tg-popover, .tg-control { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tg-panel, .tg-card { background-color: oklch(0.2 0 0); }
+  [data-theme="light"] .tg-panel, [data-theme="light"] .tg-card { background-color: oklch(0.97 0.004 265); }
+}
+
+/* ---- Button ------------------------------------------------------------ */
+
+.tg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  font: 500 14px/1 var(--font-sans);
+  color: var(--foreground);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.tg-btn:active { transform: translateY(1px); }
+.tg-btn .tg-icon { width: 15px; height: 15px; }
+.tg-btn--primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-primary);
+}
+.tg-btn--glass {
+  -webkit-backdrop-filter: var(--glass-blur-control);
+  backdrop-filter: var(--glass-blur-control);
+  background-color: var(--glass-control);
+  box-shadow: var(--shadow-control);
+}
+.tg-btn--glass:hover,
+.tg-btn--ghost:hover { background-color: var(--hover); }
+.tg-btn--sm { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+
+.tg-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--foreground);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.tg-icon-btn:hover { background-color: var(--hover); }
+.tg-icon-btn .tg-icon { width: 18px; height: 18px; }
+.tg-icon-btn.tg-control:hover { background-color: var(--hover); }
+
+/* ---- Segmented toggle (language, theme) -------------------------------- */
+
+.tg-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-control);
+  background-color: var(--secondary);
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 18%);
+}
+.tg-seg__item {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: calc(var(--radius-control) - 3px);
+  background: transparent;
+  color: var(--muted-foreground);
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+.tg-seg__item:hover { color: var(--foreground); }
+.tg-seg__item[aria-pressed="true"] { color: var(--foreground); }
+.tg-seg__item .tg-icon { width: 14px; height: 14px; }
+
+/* ---- Navigation bar ---------------------------------------------------- */
+
+.tg-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px;
+  border-radius: var(--radius-xl);
+  width: max-content;
+  max-width: 100%;
+}
+.tg-nav__brand {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: var(--space-1);
+  border-radius: var(--radius-control);
+}
+.tg-nav__brand img { width: 28px; height: 28px; border-radius: 7px; }
+.tg-nav__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.tg-nav__item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  font: 450 13px/1 var(--font-sans);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.tg-nav__item:hover { color: var(--foreground); }
+.tg-nav__item[aria-current="true"] { color: var(--foreground); }
+/* With motion, the one-state pane is a single element that slides. */
+.tg-nav.has-pill .tg-nav__item[aria-current="true"] { background: none; box-shadow: none; }
+.tg-nav__pill {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  height: 36px;
+  border-radius: var(--radius-control);
+  pointer-events: none;
+}
+.tg-nav__sep { width: 1px; height: 20px; margin: 0 var(--space-2); background: var(--border); }
+.tg-nav__progress {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -1px;
+  height: 2px;
+}
+
+/* ---- Spectrum rule ----------------------------------------------------- */
+/* Seven sections, seven bands: discrete stops, never a blended gradient. */
+
+.tg-spectrum {
+  display: flex;
+  gap: 3px;
+  height: 2px;
+}
+.tg-spectrum > i {
+  flex: 1;
+  border-radius: var(--radius-pill);
+  background: var(--c);
+  transform-origin: left center;
+}
+.tg-spectrum > i:nth-child(1) { --c: var(--section-orange); }
+.tg-spectrum > i:nth-child(2) { --c: var(--section-yellow); }
+.tg-spectrum > i:nth-child(3) { --c: var(--section-blue); }
+.tg-spectrum > i:nth-child(4) { --c: var(--section-pink); }
+.tg-spectrum > i:nth-child(5) { --c: var(--section-green); }
+.tg-spectrum > i:nth-child(6) { --c: var(--section-purple); }
+.tg-spectrum > i:nth-child(7) { --c: var(--section-cyan); }
+.tg-spectrum.is-progress > i { opacity: 0.22; }
+.tg-spectrum.is-progress > i.is-lit { opacity: 1; }
+
+/* ---- Tag ---------------------------------------------------------------- */
+
+.tg-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.tg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-sm);
+  font: 450 12.5px/1 var(--font-sans);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.tg-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--section);
+  flex: none;
+}
+
+/* ---- Status pill + glyph ----------------------------------------------- */
+
+.tg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 16px;
+  font: 450 13px/18px var(--font-sans);
+  color: var(--muted-foreground);
+}
+.tg-status strong { color: var(--foreground); font-weight: 550; }
+.tg-glyph { display: inline-flex; gap: 3px; }
+.tg-glyph > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--status-running);
+}
+
+/* ---- Section header ---------------------------------------------------- */
+
+.tg-section-head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+.tg-section-head__title {
+  margin: 0;
+  font: 650 clamp(2.25rem, 1.6rem + 2.6vw, 3rem) / 1.04 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.tg-branch { display: block; width: 216px; height: 40px; overflow: visible; }
+.tg-branch path, .tg-branch circle { fill: none; stroke: var(--section); stroke-width: 2.5; stroke-linecap: round; }
+.tg-branch circle { fill: var(--background); }
+
+/* ---- Window ------------------------------------------------------------ */
+
+.tg-window { border-radius: var(--radius-lg); overflow: hidden; }
+.tg-window__bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 10px var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.tg-window__lights { display: flex; gap: 6px; }
+.tg-window__lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--secondary); box-shadow: inset 0 0 0 1px var(--border); }
+.tg-window__lights i:first-child { background: var(--section); box-shadow: none; }
+.tg-window__url {
+  justify-self: center;
+  width: min(100%, 420px);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  box-shadow: var(--shadow-field);
+  font: 500 12.5px/1 var(--font-mono);
+  color: var(--muted-foreground);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tg-window__url .tg-icon { width: 11px; height: 11px; }
+.tg-window__url b { color: var(--foreground); font-weight: 500; }
+.tg-window__url > span { overflow: hidden; text-overflow: ellipsis; }
+.tg-window__body { padding: var(--space-8); }
+.tg-window__body > p { margin: 0 0 var(--space-5); max-width: 68ch; }
+
+/* Key / value list: the About skills, any short facts. */
+.tg-kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.tg-kv dt { font: 450 13px/24px var(--font-sans); color: var(--muted-foreground); }
+.tg-kv dd { margin: 0; }
+@media (width < 640px) { .tg-kv { grid-template-columns: 1fr; } .tg-kv dd { margin-bottom: var(--space-2); } }
+
+/* ---- Timeline ----------------------------------------------------------- */
+
+.tg-timeline { position: relative; }
+.tg-timeline__list { margin: 0; padding: 0; list-style: none; }
+.tg-timeline__spine {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 171px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--section);
+  transform-origin: top center;
+}
+.tg-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  column-gap: 48px;
+  padding-bottom: var(--space-8);
+}
+.tg-timeline__item:last-child { padding-bottom: 0; }
+.tg-timeline__period { margin: 0; padding-top: 4px; white-space: nowrap; font: 450 13px/20px var(--font-mono); color: var(--muted-foreground); text-align: right; }
+.tg-timeline__node {
+  position: absolute;
+  left: 165px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: inset 0 0 0 2.5px var(--section);
+}
+.tg-timeline__item.is-head .tg-timeline__node { background: var(--section); box-shadow: 0 0 0 4px color-mix(in oklab, var(--section) 22%, transparent); }
+.tg-timeline__role { margin: 0; font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; }
+.tg-timeline__org { margin: 2px 0 0; font: 500 14px/20px var(--font-sans); color: var(--section); }
+.tg-timeline__desc { margin: var(--space-3) 0 var(--space-4); color: var(--muted-foreground); max-width: 62ch; }
+
+@media (width < 640px) {
+  .tg-timeline__spine { left: 6px; }
+  .tg-timeline__item { grid-template-columns: 1fr; padding-left: 32px; }
+  .tg-timeline__node { left: 0; }
+  .tg-timeline__period { text-align: left; padding: 0 0 var(--space-1); }
+}
+
+/* ---- Cards -------------------------------------------------------------- */
+
+.tg-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 0; padding: 0; list-style: none; }
+
+.tg-cert {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.tg-cert:hover, .tg-contrib:hover, .tg-media:hover { background-color: color-mix(in oklab, var(--card), var(--hover-faint)); }
+.tg-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: oklch(0.99 0 0);
+  box-shadow: 0 0 0 1px var(--glass-edge);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.tg-logo img { width: 100%; height: 100%; object-fit: contain; }
+/* White marks made for dark grounds sit in a dark well, in both themes. */
+.tg-logo--dark { background: oklch(0.22 0 0); box-shadow: inset 0 1px 0 oklch(1 0 0 / 12%), 0 0 0 1px var(--glass-edge); }
+.tg-cert__period { font: 450 12px/16px var(--font-mono); color: var(--muted-foreground); }
+.tg-cert__name { margin: 4px 0 2px; font: 600 16px/22px var(--font-sans); letter-spacing: -0.01em; }
+.tg-cert > .tg-tags { grid-column: 1 / -1; }
+.tg-cert__issuer { margin: 0; font: 450 13px/20px var(--font-sans); color: var(--muted-foreground); }
+
+.tg-contrib { display: grid; gap: var(--space-4); padding: var(--space-6); align-content: start; }
+.tg-contrib__head { display: flex; align-items: center; gap: var(--space-3); }
+.tg-contrib__head .tg-logo { width: 40px; height: 40px; }
+.tg-contrib__name { margin: 0; font: 600 17px/24px var(--font-sans); letter-spacing: -0.01em; }
+.tg-contrib__desc { margin: 0; color: var(--muted-foreground); }
+.tg-commit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--foreground);
+  font: 450 13px/20px var(--font-sans);
+  text-decoration: none;
+  min-width: 0;
+}
+.tg-commit:hover { background: var(--hover); }
+.tg-commit__hash {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--section) 18%, transparent);
+  color: var(--section);
+  font: 500 12.5px/20px var(--font-mono);
+}
+.tg-commit__msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-commit .tg-icon { margin-left: auto; width: 12px; height: 12px; color: var(--muted-foreground); }
+
+.tg-media { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-4); padding: var(--space-6); align-items: start; }
+.tg-media .tg-logo { width: 48px; height: 48px; }
+.tg-media__name { margin: 0 0 4px; font: 600 17px/24px var(--font-sans); letter-spacing: -0.01em; }
+.tg-media__desc { margin: 0; color: var(--muted-foreground); }
+
+/* ---- Hero --------------------------------------------------------------- */
+/* One column of words: no photo. The tech marks sit in a row under the actions. */
+
+.tg-hero { display: grid; justify-items: start; max-width: 900px; }
+.tg-hero__greet { margin: var(--space-8) 0 var(--space-3); font: 500 17px/24px var(--font-sans); color: var(--muted-foreground); }
+.tg-hero__name {
+  margin: 0;
+  font: 700 clamp(3.25rem, 1.4rem + 7vw, 6rem) / 0.92 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.tg-hero__role { margin: var(--space-5) 0 0; font: 600 clamp(1.375rem, 1.1rem + 1vw, 1.75rem) / 1.2 var(--font-display); letter-spacing: -0.015em; color: var(--muted-foreground); }
+.tg-hero__role .tg-rotor { color: var(--foreground); }
+.tg-hero__caret { display: inline-block; width: 2px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; background: var(--section-pink); }
+.tg-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-8); }
+.tg-hero__tech { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-12); }
+.tg-hero__tech-label { font: 450 13px/20px var(--font-sans); color: var(--muted-foreground); }
+.tg-chips { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.tg-chip { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; }
+.tg-chip img, .tg-chip svg { width: 24px; height: 24px; display: block; }
+
+/* ---- Social links + footer --------------------------------------------- */
+
+.tg-social { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.tg-footer { display: grid; justify-items: center; gap: var(--space-6); padding: var(--space-12) var(--space-6); text-align: center; }
+.tg-footer .tg-spectrum { width: 100%; }
+.tg-footer__note { margin: 0; font: 450 13px/20px var(--font-sans); color: var(--muted-foreground); }
+.tg-footer__note .tg-icon { color: var(--section-pink); vertical-align: -2px; }
+
+/* ---- Reduced motion ---------------------------------------------------- */
+/* Script-driven motion checks the same query; CSS transitions stop here. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* ---- Hero graph ---------------------------------------------------------- */
+/* The page as a git graph: a main line, one branch and commit per section in
+   its hue, labelled and linked. Stands where a portrait would. */
+
+.tg-graph { position: relative; width: 260px; }
+.tg-graph ol { margin: 0; padding: 0; list-style: none; }
+.tg-graph__lines { position: absolute; inset: 0 auto auto 0; overflow: visible; }
+.tg-graph__main { fill: none; stroke: var(--border); stroke-width: 2; stroke-linecap: round; }
+.tg-graph__branch { fill: none; stroke: var(--section); stroke-width: 2; stroke-linecap: round; }
+.tg-graph__commit { fill: var(--background); stroke: var(--section); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: fill var(--dur-base) var(--ease-out); }
+.tg-graph__commit.is-current { fill: var(--section); }
+.tg-graph li { position: absolute; left: 68px; height: 28px; display: flex; align-items: center; }
+.tg-graph a { color: var(--muted-foreground); text-decoration: none; font: 450 16px/1 var(--font-sans); transition: color var(--dur-fast) var(--ease-out); }
+.tg-graph a:hover { color: var(--foreground); }

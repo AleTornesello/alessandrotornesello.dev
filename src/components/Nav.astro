@@ -1,0 +1,52 @@
+---
+import Icon from "./Icon.astro";
+import { LANGS, PATHS, SECTIONS, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<header class="site-nav" data-nav>
+  <nav class="tg-nav tg-panel" aria-label={t("nav.label")}>
+    <span class="tg-nav__pill tg-chosen" aria-hidden="true"></span>
+    <a class="tg-nav__brand" href="#top" aria-label={t("nav.home")}>
+      <img src="/assets/favicon/favicon.svg" alt="" width="28" height="28" />
+    </a>
+    <ul class="tg-nav__list">
+      {SECTIONS.map((s) => (
+        <li><a class="tg-nav__item" href={`#${s.id}`} data-spy={s.id}>{t(s.title)}</a></li>
+      ))}
+    </ul>
+    <span class="tg-nav__sep" aria-hidden="true"></span>
+    <div class="tg-seg" role="group" aria-label={t("lang.label")}>
+      {LANGS.map((l) => (
+        <a class:list={["tg-seg__item", { "tg-chosen": l === lang }]} href={PATHS[l]} hreflang={l} lang={l}
+           aria-current={l === lang ? "page" : undefined} data-lang={l}>{l.toUpperCase()}</a>
+      ))}
+    </div>
+    <button class="tg-icon-btn" type="button" data-theme-toggle
+            data-label-light={t("theme.toLight")} data-label-dark={t("theme.toDark")} aria-label={t("theme.toLight")}>
+      <Icon name="sun" class="when-dark" />
+      <Icon name="moon" class="when-light" />
+    </button>
+    <button class="tg-icon-btn tg-nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label={t("nav.menu")} data-menu>
+      <Icon name="ellipsis-vertical" />
+    </button>
+    <div class="tg-nav__progress tg-spectrum is-progress" aria-hidden="true">
+      {SECTIONS.map(() => <i></i>)}
+    </div>
+  </nav>
+  <div class="nav-sheet tg-popover" id="nav-sheet">
+    <ul>
+      {SECTIONS.map((s) => (
+        <li class={s.hue}><a href={`#${s.id}`} data-spy={s.id}>{t(s.title)}</a></li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style is:global>
+  [data-theme="light"] .when-dark, :root:not([data-theme="light"]) .when-light { display: none; }
+  .tg-seg a.tg-seg__item { text-decoration: none; }
+  .tg-seg__item.tg-chosen { color: var(--foreground); }
+</style>

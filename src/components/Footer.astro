@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import { LINKS, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="tg-footer container">
+  <div class="tg-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="tg-footer__note" style="color:var(--foreground);font-weight:550">{t("footer.contacts")}</p>
+  <ul class="tg-social">
+    <li><a class="tg-icon-btn tg-control" href={LINKS.email} aria-label={t("social.email")}><Icon name="envelope" /></a></li>
+    <li><a class="tg-icon-btn tg-control" href={LINKS.github} target="_blank" rel="noopener" aria-label={t("social.github")}><Icon name="github" /></a></li>
+    <li><a class="tg-icon-btn tg-control" href={LINKS.linkedin} target="_blank" rel="noopener" aria-label={t("social.linkedin")}><Icon name="linkedin" /></a></li>
+  </ul>
+  <p class="tg-footer__note">
+    Copyright &copy; <span data-current-year>{year}</span> {t("footer.rights")} <Icon name="heart" label={t("footer.love")} /> {t("footer.by")}
+  </p>
+</footer>

@@ -1,0 +1,14 @@
+{
+  "name": "alessandrotornesello.dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "animejs": "5.0.0",
+    "astro": "7.4.14"
+  }
+}

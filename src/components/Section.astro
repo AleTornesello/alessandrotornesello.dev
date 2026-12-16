@@ -1,0 +1,18 @@
+---
+/* A page section: its hue, the title with the git-branch line, and its content. */
+interface Props { id: string; hue: string; title: string; class?: string }
+const { id, hue, title, class: extra } = Astro.props;
+---
+<section id={id} class:list={[hue, extra]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <header class="tg-section-head">
+      <h2 class="tg-section-head__title" id={`${id}-title`}>{title}</h2>
+      <svg class="tg-branch" viewBox="0 0 216 40" aria-hidden="true">
+        <path d="M2 34H214" />
+        <path d="M48 34C80 34 64 8 96 8H136C168 8 152 34 184 34" />
+        <circle cx="48" cy="34" r="5" /><circle cx="96" cy="8" r="5" /><circle cx="136" cy="8" r="5" /><circle cx="184" cy="34" r="5" />
+      </svg>
+    </header>
+    <div class="section-body"><slot /></div>
+  </div>
+</section>

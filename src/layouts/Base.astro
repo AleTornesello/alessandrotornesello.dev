@@ -1,0 +1,100 @@
+---
+import "../styles/tokens.css";
+import "../styles/components.css";
+import "../styles/site.css";
+import { LANGS, LOCALES, PATHS, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang; title: string; description?: string; noindex?: boolean; alternates?: boolean }
+const { lang, title, description, noindex = false, alternates = true } = Astro.props;
+const t = useT(lang);
+const site = "https://alessandrotornesello.dev";
+const url = site + PATHS[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+  {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + PATHS[l]} />)}
+  {alternates && <link rel="alternate" hreflang="x-default" href={site + "/"} />}
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0d0d0d" />
+
+  <script is:inline>
+    // Before the first paint: theme, language redirect, motion.
+    (() => {
+      const root = document.documentElement;
+      let saved = {};
+      try { saved = { theme: localStorage.getItem("theme"), lang: localStorage.getItem("lang") }; } catch {}
+
+      // Theme: the saved choice, else the system's. Dark is the default without JS.
+      const light = matchMedia("(prefers-color-scheme: light)");
+      const apply = (theme) => {
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#e4e6eb" : "#0d0d0d");
+      };
+      apply(saved.theme === "light" || saved.theme === "dark" ? saved.theme : light.matches ? "light" : "dark");
+      light.addEventListener("change", (e) => { if (!root.dataset.themeChosen) apply(e.matches ? "light" : "dark"); });
+      if (saved.theme) root.dataset.themeChosen = "";
+
+      // Language: only the English home redirects, to the saved choice or the browser's language.
+      if (location.pathname === "/") {
+        const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+        const lang = saved.lang === "en" || saved.lang === "it" ? saved.lang
+          : preferred.map((l) => String(l).split("-")[0].toLowerCase()).find((l) => l === "en" || l === "it") ?? "en";
+        if (lang === "it") location.replace("/it/" + location.hash);
+      }
+
+      // Motion: start states apply only with html.motion. If the animation
+      // script hasn't taken over after 3 s, show everything.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("motion");
+        setTimeout(() => { if (!window.__motion) root.classList.remove("motion"); }, 3000);
+      }
+    })();
+  </script>
+
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  {!noindex && (
+    <Fragment>
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Alessandro Tornesello" />
+      <meta property="og:locale" content={LOCALES[lang]} />
+      {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALES[l]} />)}
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={t("meta.ogDescription")} />
+      <meta property="og:image" content={site + "/assets/og-image.jpg"} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Alessandro Tornesello, Web & Embedded Developer" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Alessandro Tornesello",
+        url: site + "/",
+        image: site + "/assets/images/me-640.jpg",
+        jobTitle: "Frontend Web Developer",
+        worksFor: { "@type": "Organization", name: "Mind the app Srl" },
+        alumniOf: { "@type": "EducationalOrganization", name: "Istituto d'Istruzione Superiore \"Antonio Meucci\"" },
+        knowsAbout: ["Angular", "Vue.js", "Nuxt", "JavaScript", "TypeScript", "HTML", "CSS", "Arduino", "STM32", "Python", "Cybersecurity"],
+        knowsLanguage: ["it", "en"],
+        sameAs: ["https://github.com/AleTornesello", "https://www.linkedin.com/in/alessandro-tornesello/"],
+      })} />
+    </Fragment>
+  )}
+</head>
+<body>
+  <slot />
+</body>
+</html>

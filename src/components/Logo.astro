@@ -1,0 +1,5 @@
+---
+interface Props { file: string; size: number }
+const { file, size } = Astro.props;
+---
+<img src={`/assets/images/${file}`} alt="" width={size} height={size} loading="lazy" decoding="async" />

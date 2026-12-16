@@ -1,0 +1,133 @@
+/* Tornesello Glass — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.985 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --panel: oklch(1 0 0 / 4.5%);
+  --card: oklch(0.31 0 0 / 46%);
+  --popover: oklch(0.22 0 0 / 96%);
+  --primary: oklch(0.94 0 0);
+  --primary-foreground: oklch(0.18 0 0);
+  --secondary: oklch(1 0 0 / 10%);
+  --muted: oklch(1 0 0 / 7%);
+  --border: oklch(1 0 0 / 11%);
+  --hover: oklch(1 0 0 / 8%);
+  --hover-faint: oklch(1 0 0 / 4%);
+  --glass-rim: oklch(1 0 0 / 16%);
+  --glass-inner: oklch(1 0 0 / 4%);
+  --glass-edge: oklch(1 0 0 / 6%);
+  --glass-shade: oklch(0 0 0 / 60%);
+  --glass-contact: oklch(0 0 0 / 10%);
+  --glass-lift: oklch(0 0 0 / 22%);
+  --glass-control: oklch(1 0 0 / 7%);
+  --glass-control-rim: oklch(1 0 0 / 11%);
+  --glass-state: oklch(1 0 0 / 7%);
+  --glass-state-rim: oklch(1 0 0 / 11%);
+  --glass-state-edge: oklch(1 0 0 / 6%);
+  --field: oklch(1 0 0 / 6%);
+  --field-rim: oklch(1 0 0 / 15%);
+  --field-edge: oklch(1 0 0 / 8%);
+  --primary-rim: oklch(1 0 0);
+  --primary-under: oklch(0 0 0 / 22%);
+  --primary-edge: oklch(1 0 0 / 26%);
+  --link: oklch(0.76 0.12 250);
+  --focus-ring: var(--link);
+  --status-running: oklch(0.74 0.16 152);
+  --danger: oklch(0.704 0.191 22.216);
+  --section-orange: oklch(0.80 0.14 55);
+  --section-yellow: oklch(0.86 0.15 88);
+  --section-blue: oklch(0.76 0.12 272);
+  --section-pink: oklch(0.76 0.14 8);
+  --section-green: oklch(0.79 0.13 160);
+  --section-purple: oklch(0.76 0.13 305);
+  --section-cyan: oklch(0.82 0.10 220);
+  --light-1: oklch(0.16 0 0 / 0%);
+  --light-2: oklch(0.16 0 0 / 0%);
+  --shadow-pane: inset 0 1px 0 oklch(1 0 0 / 16%), inset 0 0 0 1px oklch(1 0 0 / 4%), 0 0 0 1px oklch(1 0 0 / 6%), 0 1px 2px oklch(0 0 0 / 10%), 0 12px 32px -14px oklch(0 0 0 / 60%);
+  --shadow-popover: inset 0 1px 0 oklch(1 0 0 / 16%), 0 0 0 1px oklch(1 0 0 / 6%), 0 24px 60px -18px oklch(0 0 0 / 60%), 0 6px 16px -6px oklch(0 0 0 / 22%);
+  --shadow-control: inset 0 1px 0 oklch(1 0 0 / 11%), 0 0 0 1px oklch(1 0 0 / 6%);
+  --shadow-primary: inset 0 1px 0 oklch(1 0 0), inset 0 -1px 0 oklch(0 0 0 / 22%), 0 0 0 1px oklch(1 0 0 / 26%), 0 6px 16px -8px oklch(0 0 0 / 60%);
+  --shadow-field: inset 0 1px 0 oklch(1 0 0 / 15%), inset 0 0 0 1px oklch(1 0 0 / 8%);
+}
+[data-theme="light"] {
+  --background: oklch(0.925 0.007 265);
+  --foreground: oklch(0.16 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --panel: oklch(0.975 0.004 265 / 44%);
+  --card: oklch(0.98 0.004 265 / 60%);
+  --popover: oklch(0.985 0.003 265 / 96%);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.3 0.02 265 / 9%);
+  --muted: oklch(0.3 0.02 265 / 7%);
+  --border: oklch(0.3 0.02 265 / 13%);
+  --hover: oklch(0.3 0.02 265 / 10%);
+  --hover-faint: oklch(0.3 0.02 265 / 5.5%);
+  --glass-rim: oklch(1 0 0 / 90%);
+  --glass-inner: oklch(1 0 0 / 35%);
+  --glass-edge: oklch(0.38 0.03 265 / 10%);
+  --glass-shade: oklch(0.3 0.06 265 / 28%);
+  --glass-contact: oklch(0.25 0.03 265 / 6%);
+  --glass-lift: oklch(0.25 0.03 265 / 14%);
+  --glass-control: oklch(1 0 0 / 55%);
+  --glass-control-rim: oklch(1 0 0 / 80%);
+  --glass-state: oklch(0.3 0.02 265 / 9%);
+  --glass-state-rim: oklch(1 0 0 / 85%);
+  --glass-state-edge: oklch(0.3 0.02 265 / 13%);
+  --field: oklch(1 0 0 / 60%);
+  --field-rim: oklch(1 0 0);
+  --field-edge: oklch(0.3 0.02 265 / 14%);
+  --primary-rim: oklch(1 0 0 / 30%);
+  --primary-under: oklch(0 0 0 / 45%);
+  --primary-edge: oklch(0.2 0 0 / 30%);
+  --link: oklch(0.5 0.17 255);
+  --focus-ring: var(--link);
+  --status-running: oklch(0.58 0.15 152);
+  --danger: oklch(0.577 0.245 27.325);
+  --section-orange: oklch(0.52 0.145 48);
+  --section-yellow: oklch(0.50 0.105 75);
+  --section-blue: oklch(0.52 0.17 272);
+  --section-pink: oklch(0.53 0.18 10);
+  --section-green: oklch(0.50 0.105 160);
+  --section-purple: oklch(0.52 0.19 305);
+  --section-cyan: oklch(0.50 0.095 225);
+  --light-1: oklch(0.68 0.13 165 / 7%);
+  --light-2: oklch(0.75 0.08 240 / 11%);
+  --shadow-pane: inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 0 0 1px oklch(1 0 0 / 35%), 0 0 0 1px oklch(0.38 0.03 265 / 10%), 0 1px 2px oklch(0.25 0.03 265 / 6%), 0 12px 32px -14px oklch(0.3 0.06 265 / 28%);
+  --shadow-popover: inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 -1px 0 oklch(0.38 0.03 265 / 16%), 0 0 0 1px oklch(0.38 0.03 265 / 22%), 0 24px 60px -18px oklch(0.3 0.06 265 / 28%), 0 6px 16px -6px oklch(0.25 0.03 265 / 14%);
+  --shadow-control: inset 0 1px 0 oklch(1 0 0 / 80%), 0 0 0 1px oklch(0.38 0.03 265 / 10%);
+  --shadow-primary: inset 0 1px 0 oklch(1 0 0 / 30%), inset 0 -1px 0 oklch(0 0 0 / 45%), 0 0 0 1px oklch(0.2 0 0 / 30%), 0 6px 16px -8px oklch(0.3 0.06 265 / 28%);
+  --shadow-field: inset 0 1px 0 oklch(1 0 0), inset 0 0 0 1px oklch(0.3 0.02 265 / 14%);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-32: 128px;
+  --radius-sm: 0.525rem;
+  --radius-control: 0.7rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.225rem;
+  --radius-pill: 999px;
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 80px; line-height: 0.94; font-weight: 700; letter-spacing: -0.035em; }
+.display-lg { font-family: var(--font-display); font-size: 48px; line-height: 1.04; font-weight: 650; letter-spacing: -0.025em; }
+.display-md { font-family: var(--font-display); font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 450; }
+.meta { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 450; }
+.code { font-family: var(--font-mono); font-size: 12.5px; line-height: 20px; font-weight: 500; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }

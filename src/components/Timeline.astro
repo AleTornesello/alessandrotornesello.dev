@@ -1,0 +1,28 @@
+---
+import Tags from "./Tags.astro";
+import { formatMonth, useT, type Lang, type TimelineEntry } from "../i18n/content";
+
+interface Props { lang: Lang; entries: TimelineEntry[]; head?: boolean }
+const { lang, entries, head = false } = Astro.props;
+const t = useT(lang);
+---
+<div class="tg-timeline">
+  <span class="tg-timeline__spine" aria-hidden="true"></span>
+  <ol class="tg-timeline__list">
+    {entries.map((e, i) => (
+      <li class:list={["tg-timeline__item", { "is-head": head && i === 0 && e.to === "present" }]}>
+        <span class="tg-timeline__node" aria-hidden="true"></span>
+        <p class="tg-timeline__period">
+          <time datetime={e.from}>{formatMonth(lang, e.from)}</time>
+          {e.to && <Fragment> – {e.to === "present" ? t("jobs.present") : <time datetime={e.to}>{formatMonth(lang, e.to)}</time>}</Fragment>}
+        </p>
+        <article>
+          <h3 class="tg-timeline__role">{t(e.role)}</h3>
+          <p class="tg-timeline__org">{e.org}</p>
+          <p class="tg-timeline__desc">{t(e.description)}</p>
+          <Tags tags={e.tags} label={t("tags.technologies")} />
+        </article>
+      </li>
+    ))}
+  </ol>
+</div>

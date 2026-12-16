@@ -1,0 +1,56 @@
+---
+import Icon from "./Icon.astro";
+import { LINKS, SECTIONS, TECH, useT, type Lang } from "../i18n/content";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// The JS mark has knocked-out letters: drawn over a black square, as the official logo.
+// The page as a git graph: one branch per section, in its hue.
+const ROW = 60;
+const rows = SECTIONS.map((s, i) => ({ ...s, cy: i * ROW + ROW / 2 }));
+const graphHeight = SECTIONS.length * ROW;
+const JS_PATH = "M0 32v448h448V32H0zm243.8 349.4c0 43.6-25.6 63.5-62.9 63.5-33.7 0-53.2-17.4-63.2-38.5l34.3-20.7c6.6 11.7 12.6 21.6 27.1 21.6 13.8 0 22.6-5.4 22.6-26.5V237.7h42.1v143.7zm99.6 63.5c-39.1 0-64.4-18.6-76.7-43l34.3-19.8c9 14.7 20.8 25.6 41.5 25.6 17.4 0 28.6-8.7 28.6-20.8 0-14.4-11.4-19.5-30.7-28l-10.5-4.5c-30.4-12.9-50.5-29.2-50.5-63.5 0-31.6 24.1-55.6 61.6-55.6 26.8 0 46 9.3 59.8 33.7L368 290c-7.2-12.9-15-18-27.1-18-12.3 0-20.1 7.8-20.1 18 0 12.6 7.8 17.7 25.9 25.6l10.5 4.5c35.8 15.3 55.9 31 55.9 66.2 0 37.8-29.8 58.6-69.7 58.6z";
+---
+<section class="hero" id="top" aria-label={t("hero.label")}>
+  <div class="container hero__grid">
+    <div class="tg-hero">
+      <span class="tg-status tg-control" data-in>
+        <span class="tg-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span set:html={t("hero.status")} />
+      </span>
+      <p class="tg-hero__greet" data-in>{t("hero.greeting")}</p>
+      <h1 class="tg-hero__name">Alessandro<br />Tornesello</h1>
+      <p class="tg-hero__role">{t("hero.rolePrefix")} <span class="tg-rotor">{t("hero.roleSr")}</span><span class="tg-hero__caret" aria-hidden="true"></span></p>
+      <div class="tg-hero__actions">
+        <a class="tg-btn tg-btn--primary" href={LINKS.email}><Icon name="envelope" />{t("hero.contact")}</a>
+        <a class="tg-btn tg-btn--glass" href={LINKS.github} target="_blank" rel="noopener" aria-label={t("social.github")}><Icon name="github" />GitHub</a>
+        <a class="tg-icon-btn tg-control" href={LINKS.linkedin} target="_blank" rel="noopener" aria-label={t("social.linkedin")}><Icon name="linkedin" /></a>
+      </div>
+      <div class="tg-hero__tech">
+        <span class="tg-hero__tech-label" id="tech-label" data-in>{t("hero.technologies")}</span>
+        <ul class="tg-chips" aria-labelledby="tech-label">
+          {TECH.map((tech) => (
+            <li class="tg-chip tg-control">
+              {tech.logo === "js.svg"
+                ? <svg viewBox="0 0 448 512" role="img" aria-label={tech.name}><rect y="32" width="448" height="448" fill="#000" /><path fill="#f7df1e" d={JS_PATH} /></svg>
+                : <img src={`/assets/images/${tech.logo}`} alt={tech.name} width="24" height="24" />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="tg-graph" aria-hidden="true" style={`height:${graphHeight}px`}>
+      <svg class="tg-graph__lines" viewBox={`0 0 64 ${graphHeight}`} width="64" height={graphHeight}>
+        <path class="tg-graph__main" d={`M12 0V${graphHeight}`} />
+        {rows.map((r) => <path class={`tg-graph__branch ${r.hue}`} d={`M12 ${r.cy - 22}C12 ${r.cy - 4} 24 ${r.cy} 42 ${r.cy}`} />)}
+        {rows.map((r) => <circle class={`tg-graph__commit ${r.hue}`} cx="50" cy={r.cy} r="6" data-spy-node={r.id} />)}
+      </svg>
+      <ol>
+      {rows.map((r) => (
+        <li class={r.hue} style={`top:${r.cy - 14}px`}><a href={`#${r.id}`} tabindex="-1">{t(r.title)}</a></li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>

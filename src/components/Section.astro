@@ -2,22 +2,23 @@
 /* A page section: its hue, the title with the git-branch line, and its content. */
 interface Props { id: string; hue: string; title: string; class?: string }
 const { id, hue, title, class: extra } = Astro.props;
+// A stable, git-looking short hash derived from the section id.
+let h = 5381; for (const c of id) h = (h * 33 + c.charCodeAt(0)) >>> 0;
+const hash = h.toString(16).padStart(8, "0").slice(0, 7);
 ---
 <section id={id} class:list={[hue, extra]} aria-labelledby={`${id}-title`}>
   <div class="container">
     <header class="tg-section-head">
-      <h2 class="tg-section-head__title" id={`${id}-title`}>{title}</h2>
+      <span class="tg-branch__main" aria-hidden="true"></span>
+      <span class="tg-branch__merge dot" aria-hidden="true"></span>
       <div class="tg-branch" aria-hidden="true">
-        <svg class="tg-branch__fork" viewBox="0 0 88 28">
-          <path class="line line--main" d="M0 22H88" />
-          <path class="line line--fork" d="M8 22C24 22 20 6 38 6H50C68 6 64 22 80 22" />
-          <circle class="dot" cx="8" cy="22" r="4" />
-          <circle class="dot" cx="38" cy="6" r="3.5" />
-          <circle class="dot dot--merge" cx="80" cy="22" r="4" />
+        <svg viewBox="0 0 44 100" preserveAspectRatio="none">
+          <path class="line" d="M8 0C8 30 32 28 32 50C32 72 8 70 8 100" />
         </svg>
-        <span class="tg-branch__rail"></span>
-        <span class="tg-branch__tag">feature/{id}</span>
+        <span class="tg-branch__node dot"></span>
       </div>
+      <h2 class="tg-section-head__title" id={`${id}-title`}>{title}</h2>
+      <p class="tg-section-head__meta" aria-hidden="true"><span class="tg-ink">{hash}</span> feature/{id} → main</p>
     </header>
     <div class="section-body"><slot /></div>
   </div>

@@ -113,12 +113,11 @@ html.motion .tg-timeline__period,
 html.motion .tg-timeline .tg-tag { opacity: 0; }
 html.motion .tg-timeline__spine { transform: scaleY(0); }
 html.motion .tg-timeline__node { transform: scale(0); }
-html.motion .tg-branch .dot { transform: scale(0); transform-box: fill-box; transform-origin: center; }
+html.motion .tg-section-head .dot { transform: scale(0); }
+html.motion .tg-branch__main { transform: scaleY(0); }
+html.motion .tg-section-head__meta { opacity: 0; }
 html.motion .tg-hero__name,
 html.motion .tg-section-head__title { visibility: hidden; }
-html.motion .tg-branch { visibility: hidden; }
-html.motion .tg-branch__rail { transform: scaleX(0); }
-html.motion .tg-branch__tag { opacity: 0; }
 
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-16); }
 @media (width < 1024px) {

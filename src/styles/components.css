@@ -313,28 +313,30 @@ body {
   font: 650 clamp(2.25rem, 1.6rem + 2.6vw, 3rem) / 1.04 var(--font-display);
   letter-spacing: -0.025em;
 }
-.tg-branch {
-  display: block; width: min(280px, 100%); height: 32px; overflow: visible;
-  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
-  mask-image: linear-gradient(90deg, #000 70%, transparent);
-}
+.tg-branch { display: flex; align-items: flex-end; width: 100%; gap: 0; }
+.tg-branch__tag { margin-left: var(--space-3); }
+.tg-branch__fork { width: 88px; height: 28px; flex: none; overflow: visible; }
 .tg-branch .line, .tg-branch .dot { fill: none; stroke: var(--section); stroke-linecap: round; }
 .tg-branch .line { stroke-width: 2; }
-.tg-branch .line--main { opacity: 0.35; stroke-width: 1.5; }
+.tg-branch .line--main { opacity: 0.3; stroke-width: 1.5; }
 .tg-branch .dot { fill: var(--background); stroke-width: 2; }
 .tg-branch .dot--merge { fill: var(--section); }
-.tg-branch .pulse {
-  fill: var(--foreground); opacity: 0; stroke: none;
-  offset-path: path("M44 26C66 26 60 8 84 8H156C180 8 174 26 196 26");
-  animation: tg-branch-pulse 4.5s ease-in-out 1.8s infinite;
+.tg-branch__rail {
+  flex: 1; height: 2px; margin-bottom: 5px; border-radius: 2px; transform-origin: left;
+  background: linear-gradient(90deg, var(--section), color-mix(in oklab, var(--section) 25%, transparent) 55%, transparent);
+  background-size: 200% 100%;
+  animation: tg-rail 6s linear infinite;
 }
-@keyframes tg-branch-pulse {
-  0% { offset-distance: 0%; opacity: 0; }
-  10% { opacity: 0.9; }
-  60% { offset-distance: 100%; opacity: 0.9; }
-  70%, 100% { offset-distance: 100%; opacity: 0; }
+@keyframes tg-rail { to { background-position: -200% 0; } }
+.tg-branch__tag {
+  flex: none;
+  font: 500 0.75rem / 1 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.02em;
+  padding: 0.35rem 0.65rem; border-radius: 999px;
+  color: var(--section); border: 1px solid color-mix(in oklab, var(--section) 45%, transparent);
+  background: color-mix(in oklab, var(--section) 12%, transparent);
 }
-@media (prefers-reduced-motion: reduce) { .tg-branch .pulse { display: none; } }
+@media (width < 560px) { .tg-branch__tag { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tg-branch__rail { animation: none; } }
 
 /* ---- Window ------------------------------------------------------------ */
 

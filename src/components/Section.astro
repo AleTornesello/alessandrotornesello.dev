@@ -7,15 +7,17 @@ const { id, hue, title, class: extra } = Astro.props;
   <div class="container">
     <header class="tg-section-head">
       <h2 class="tg-section-head__title" id={`${id}-title`}>{title}</h2>
-      <svg class="tg-branch" viewBox="0 0 280 32" aria-hidden="true">
-        <path class="line line--main" d="M2 26H278" />
-        <path class="line line--fork" d="M44 26C66 26 60 8 84 8H156C180 8 174 26 196 26" />
-        <circle class="dot" cx="44" cy="26" r="4.5" />
-        <circle class="dot" cx="84" cy="8" r="4.5" />
-        <circle class="dot" cx="120" cy="8" r="4.5" />
-        <circle class="dot dot--merge" cx="196" cy="26" r="4.5" />
-        <circle class="pulse" r="2.5" />
-      </svg>
+      <div class="tg-branch" aria-hidden="true">
+        <svg class="tg-branch__fork" viewBox="0 0 88 28">
+          <path class="line line--main" d="M0 22H88" />
+          <path class="line line--fork" d="M8 22C24 22 20 6 38 6H50C68 6 64 22 80 22" />
+          <circle class="dot" cx="8" cy="22" r="4" />
+          <circle class="dot" cx="38" cy="6" r="3.5" />
+          <circle class="dot dot--merge" cx="80" cy="22" r="4" />
+        </svg>
+        <span class="tg-branch__rail"></span>
+        <span class="tg-branch__tag">feature/{id}</span>
+      </div>
     </header>
     <div class="section-body"><slot /></div>
   </div>

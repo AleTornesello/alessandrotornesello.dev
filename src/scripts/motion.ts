@@ -75,12 +75,14 @@ function sectionHead(head: HTMLElement) {
   set(words, { y: "100%" });
   set(lines, { draw: "0 0" });
   title.style.visibility = "visible";
-  head.querySelector<SVGElement>(".tg-branch")!.style.visibility = "visible";
+  head.querySelector<HTMLElement>(".tg-branch")!.style.visibility = "visible";
 
   createTimeline({ defaults: { ease: "out(4)" }, autoplay: once(head) })
     .add(words, { y: ["100%", "0%"], duration: 650, delay: stagger(60) })
     .add(lines, { draw: ["0 0", "0 1"], duration: 900, delay: stagger(250), ease: "inOut(3)" }, "-=400")
-    .add(commits, { scale: [0, 1], duration: 500, delay: stagger(90), ease: spring({ bounce: 0.4 }) }, "-=500");
+    .add(commits, { scale: [0, 1], duration: 500, delay: stagger(90), ease: spring({ bounce: 0.4 }) }, "-=500")
+    .add(head.querySelector(".tg-branch__rail")!, { scaleX: [0, 1], duration: 900, ease: "inOut(3)" }, "-=700")
+    .add(head.querySelector(".tg-branch__tag")!, { opacity: [0, 1], x: [8, 0], duration: 500 }, "-=400");
 }
 
 function timeline(tl: HTMLElement) {

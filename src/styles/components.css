@@ -324,7 +324,7 @@ body {
 .tg-branch .dot { fill: var(--background); stroke-width: 2; }
 .tg-branch .dot--merge { fill: var(--section); }
 .tg-branch .pulse {
-  fill: #fff; opacity: 0; stroke: none;
+  fill: var(--foreground); opacity: 0; stroke: none;
   offset-path: path("M44 26C66 26 60 8 84 8H156C180 8 174 26 196 26");
   animation: tg-branch-pulse 4.5s ease-in-out 1.8s infinite;
 }

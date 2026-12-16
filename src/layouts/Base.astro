@@ -21,7 +21,7 @@ const url = site + PATHS[lang];
   {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + PATHS[l]} />)}
   {alternates && <link rel="alternate" hreflang="x-default" href={site + "/"} />}
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0d0d0d" />
+  <meta name="theme-color" content="#0f1017" />
 
   <script is:inline>
     // Before the first paint: theme, language redirect, motion.
@@ -34,7 +34,7 @@ const url = site + PATHS[lang];
       const light = matchMedia("(prefers-color-scheme: light)");
       const apply = (theme) => {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#e4e6eb" : "#0d0d0d");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#e3e7f0" : "#0f1017");
       };
       apply(saved.theme === "light" || saved.theme === "dark" ? saved.theme : light.matches ? "light" : "dark");
       light.addEventListener("change", (e) => { if (!root.dataset.themeChosen) apply(e.matches ? "light" : "dark"); });

@@ -70,8 +70,8 @@ function hero() {
 function sectionHead(head: HTMLElement) {
   const title = head.querySelector<HTMLElement>(".tg-section-head__title")!;
   const { words } = splitText(title, { words: { wrap: "clip" } });
-  const lines = svg.createDrawable(head.querySelectorAll(".tg-branch path"));
-  const commits = head.querySelectorAll(".tg-branch circle");
+  const lines = svg.createDrawable(head.querySelectorAll(".tg-branch .line"));
+  const commits = head.querySelectorAll(".tg-branch .dot");
   set(words, { y: "100%" });
   set(lines, { draw: "0 0" });
   title.style.visibility = "visible";

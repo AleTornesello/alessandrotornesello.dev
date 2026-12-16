@@ -113,7 +113,7 @@ html.motion .tg-timeline__period,
 html.motion .tg-timeline .tg-tag { opacity: 0; }
 html.motion .tg-timeline__spine { transform: scaleY(0); }
 html.motion .tg-timeline__node { transform: scale(0); }
-html.motion .tg-branch circle { transform: scale(0); }
+html.motion .tg-branch .dot { transform: scale(0); transform-box: fill-box; transform-origin: center; }
 html.motion .tg-hero__name,
 html.motion .tg-section-head__title { visibility: hidden; }
 html.motion .tg-branch { visibility: hidden; }
